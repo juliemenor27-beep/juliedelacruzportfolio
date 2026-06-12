@@ -1,0 +1,366 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#042C53;--blue:#185FA5;--blue-mid:#378ADD;--blue-light:#B5D4F4;--blue-pale:#E6F1FB;
+  --ink:#0C1B2E;--muted:#4A6A8A;--fog:#F0F6FC;--white:#ffffff;--border:#C8DFF2;
+  --gold:#BA7517;--gold-light:#FAEEDA;--gold-border:#FAC775;
+}
+.pf{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);max-width:700px;margin:0 auto;padding:0 0 3rem;}
+
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0 1rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem;}
+.nav-brand{font-family:'DM Serif Display',serif;font-size:15px;color:var(--navy);}
+.nav-status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:#27500A;background:#EAF3DE;padding:4px 12px;border-radius:20px;}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:#639922;}
+
+.hero{background:var(--navy);border-radius:16px;padding:2.5rem 2rem 2rem;margin-bottom:1rem;position:relative;overflow:hidden;}
+.hero-circle1{position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:#185FA5;opacity:0.35;}
+.hero-circle2{position:absolute;bottom:-60px;left:30%;width:160px;height:160px;border-radius:50%;background:#0C447C;opacity:0.4;}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#85B7EB;margin-bottom:1rem;}
+.hero-name{font-family:'DM Serif Display',serif;font-size:36px;line-height:1.05;color:#fff;margin-bottom:0.5rem;}
+.hero-name em{font-style:italic;color:#85B7EB;}
+.hero-sub{font-size:13px;color:#B5D4F4;line-height:1.7;max-width:410px;margin-bottom:1.5rem;font-weight:300;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.75rem;}
+.htag{font-size:11px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid #378ADD;color:#B5D4F4;letter-spacing:0.03em;}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1;}
+.btn-white{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:10px 22px;border-radius:7px;background:#fff;color:var(--navy);border:none;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:opacity .2s;}
+.btn-white:hover{opacity:.9;}
+.btn-ghost{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:10px 22px;border-radius:7px;background:transparent;color:#fff;border:1px solid #378ADD;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:all .2s;}
+.btn-ghost:hover{background:#185FA5;}
+.hero-avatar{position:absolute;top:2rem;right:2rem;width:90px;height:90px;border-radius:50%;background:#185FA5;border:3px solid #378ADD;display:flex;align-items:center;justify-content:center;}
+.avatar-i{font-family:'DM Serif Display',serif;font-size:28px;color:#fff;}
+
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:2rem;}
+.stat-box{background:var(--fog);border-radius:10px;padding:0.85rem 0.5rem;text-align:center;border:1px solid var(--border);}
+.stat-n{font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);line-height:1;}
+.stat-l{font-size:10px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.3;}
+
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:2rem;}
+.svc{border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:border-color .2s;background:var(--white);}
+.svc:hover{border-color:var(--blue-mid);}
+.svc-ico{width:38px;height:38px;border-radius:9px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;margin-bottom:0.8rem;}
+.svc-title{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px;}
+.svc-body{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:10px;}
+.svc-list{list-style:none;}
+.svc-list li{font-size:11px;color:var(--blue);padding:2px 0;display:flex;align-items:flex-start;gap:5px;line-height:1.5;}
+.svc-list li::before{content:'→';font-weight:600;color:var(--blue-mid);flex-shrink:0;}
+
+.network-banner{background:var(--navy);border-radius:14px;padding:1.5rem;margin-bottom:2rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;align-items:start;}
+.nb-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#85B7EB;margin-bottom:6px;}
+.nb-title{font-family:'DM Serif Display',serif;font-size:19px;color:#fff;line-height:1.2;margin-bottom:6px;}
+.nb-title em{font-style:italic;color:#85B7EB;}
+.nb-body{font-size:11px;color:#B5D4F4;line-height:1.65;font-weight:300;}
+.nb-stat{background:#0C447C;border-radius:10px;padding:1rem;text-align:center;}
+.nb-stat-n{font-size:22px;color:#85B7EB;line-height:1;margin-bottom:4px;}
+.nb-stat-l{font-size:10px;color:#B5D4F4;font-weight:500;line-height:1.4;}
+.nb-skill-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #185FA5;}
+.nb-skill-item:last-child{border-bottom:none;}
+.nb-skill-dot{width:6px;height:6px;border-radius:50%;background:#378ADD;flex-shrink:0;margin-top:4px;}
+.nb-skill-text{font-size:11px;color:#B5D4F4;line-height:1.4;}
+
+.church-section{background:var(--gold-light);border:1px solid var(--gold-border);border-radius:14px;padding:1.5rem;margin-bottom:2rem;}
+.church-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:1.25rem;}
+.church-icon-wrap{width:46px;height:46px;border-radius:11px;background:#fff;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.church-head-text{}
+.church-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.church-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy);line-height:1.15;}
+.church-title em{font-style:italic;color:var(--gold);}
+.church-body{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:1.25rem;}
+.church-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.church-card{background:#fff;border:1px solid var(--gold-border);border-radius:10px;padding:0.9rem 0.8rem;}
+.church-card-ico{font-size:18px;color:var(--gold);margin-bottom:6px;}
+.church-card-title{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:3px;}
+.church-card-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+
+.values-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:2rem;}
+.value-card{border:1px solid var(--border);border-radius:10px;padding:0.9rem 0.75rem;text-align:center;background:var(--white);}
+.value-ico{font-size:20px;color:var(--blue-mid);margin-bottom:6px;}
+.value-title{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:3px;}
+.value-desc{font-size:10px;color:var(--muted);line-height:1.5;}
+
+.bridge{background:var(--blue-pale);border:1px solid var(--blue-light);border-radius:14px;padding:1.5rem;margin-bottom:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+.bridge-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy);margin-bottom:6px;line-height:1.2;}
+.bridge-title em{font-style:italic;color:var(--blue);}
+.bridge-body{font-size:12px;color:var(--muted);line-height:1.7;}
+.skill-row{margin-bottom:10px;}
+.skill-meta{display:flex;justify-content:space-between;font-size:11px;font-weight:500;margin-bottom:4px;}
+.skill-name{color:var(--navy);}
+.skill-pct{color:var(--blue-mid);}
+.skill-track{height:5px;background:var(--blue-light);border-radius:3px;overflow:hidden;}
+.skill-fill{height:100%;background:var(--blue);border-radius:3px;}
+
+.timeline{margin-bottom:2rem;}
+.tl-item{display:flex;gap:16px;padding-bottom:1.25rem;position:relative;}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:17px;top:36px;bottom:0;width:1px;background:var(--border);}
+.tl-dot{width:34px;height:34px;border-radius:50%;background:var(--blue-pale);border:2px solid var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tl-dot.blue{background:var(--blue);border-color:var(--blue-mid);}
+.tl-dot.gold{background:var(--gold-light);border-color:var(--gold-border);}
+.tl-year{font-family:'DM Mono',monospace;font-size:10px;color:var(--blue-mid);font-weight:500;margin-bottom:3px;letter-spacing:0.05em;}
+.tl-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.tl-desc{font-size:11px;color:var(--muted);line-height:1.6;}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;margin-top:5px;margin-right:4px;}
+.badge-blue{background:var(--blue-pale);color:var(--blue);border:1px solid var(--blue-light);}
+.badge-gold{background:var(--gold-light);color:var(--gold);border:1px solid var(--gold-border);}
+.badge-green{background:#EAF3DE;color:#27500A;border:1px solid #C0DD97;}
+
+.quote-card{background:var(--navy);border-radius:14px;padding:1.5rem;margin-bottom:2rem;}
+.quote-mark{font-family:'DM Serif Display',serif;font-size:48px;color:#378ADD;line-height:0.7;margin-bottom:0.5rem;}
+.quote-text{font-family:'DM Serif Display',serif;font-size:15px;font-style:italic;color:#E6F1FB;line-height:1.65;margin-bottom:1rem;}
+.quote-author{font-size:11px;color:#85B7EB;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+
+.contact{background:var(--blue);border-radius:14px;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.contact-pre{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#B5D4F4;margin-bottom:4px;}
+.contact-head{font-family:'DM Serif Display',serif;font-size:22px;color:#fff;line-height:1.2;}
+.contact-head em{font-style:italic;color:#85B7EB;}
+.contact-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:11px 24px;border-radius:7px;background:#fff;color:var(--navy);border:none;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;transition:opacity .2s;}
+.contact-btn:hover{opacity:.9;}
+</style>
+
+<div class="pf">
+
+  <nav class="nav">
+    <div class="nav-brand">Julie Menor Dela Cruz</div>
+    <div class="nav-status"><span class="nav-dot"></span>Open to clients</div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-circle1"></div>
+    <div class="hero-circle2"></div>
+    <div class="hero-avatar"><span class="avatar-i">JM</span></div>
+    <p class="hero-eyebrow">Virtual Assistant · Philippines</p>
+    <h1 class="hero-name">Your business,<br><em>brilliantly</em> managed.</h1>
+    <p class="hero-sub">Teacher. Team builder. Church elder. Virtual Assistant. 13+ years of leading people, managing operations, and delivering results with integrity — now working entirely for your business.</p>
+    <div class="hero-tags">
+      <span class="htag"><i class="ti ti-social" style="font-size:12px;vertical-align:-1px;margin-right:4px;" aria-hidden="true"></i>Social Media</span>
+      <span class="htag"><i class="ti ti-target" style="font-size:12px;vertical-align:-1px;margin-right:4px;" aria-hidden="true"></i>Lead Generation</span>
+      <span class="htag"><i class="ti ti-briefcase" style="font-size:12px;vertical-align:-1px;margin-right:4px;" aria-hidden="true"></i>Executive Assistance</span>
+      <span class="htag"><i class="ti ti-headset" style="font-size:12px;vertical-align:-1px;margin-right:4px;" aria-hidden="true"></i>Customer Service</span>
+    </div>
+    <div class="hero-ctas">
+      <button class="btn-white" onclick="sendPrompt('I want to hire Julie as my virtual assistant — what are her packages and availability?')">Hire me now ↗</button>
+      <button class="btn-ghost" onclick="sendPrompt('Show me Julie\'s portfolio case studies and work samples')">See my work</button>
+    </div>
+  </section>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n">11+</div><div class="stat-l">Years in education</div></div>
+    <div class="stat-box"><div class="stat-n">2</div><div class="stat-l">Years team building</div></div>
+    <div class="stat-box"><div class="stat-n">ESL</div><div class="stat-l">Certified English fluency</div></div>
+    <div class="stat-box"><div class="stat-n">Elder</div><div class="stat-l">Church leadership role</div></div>
+    <div class="stat-box"><div class="stat-n">4</div><div class="stat-l">VA services offered</div></div>
+  </div>
+
+  <div class="eyebrow">What I deliver for you</div>
+  <div class="svc-grid">
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-social" style="font-size:18px;color:#185FA5;" aria-hidden="true"></i></div>
+      <div class="svc-title">Social Media Management</div>
+      <div class="svc-body">Consistent, on-brand content that grows your audience and turns followers into paying clients.</div>
+      <ul class="svc-list">
+        <li>Content calendars & scheduling</li>
+        <li>Engagement & community growth</li>
+        <li>Analytics & monthly reports</li>
+        <li>Brand voice development</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-target" style="font-size:18px;color:#185FA5;" aria-hidden="true"></i></div>
+      <div class="svc-title">Lead Generation</div>
+      <div class="svc-body">Warm, qualified prospects delivered to your pipeline — backed by real sales and people experience.</div>
+      <ul class="svc-list">
+        <li>LinkedIn & web prospecting</li>
+        <li>CRM data entry & management</li>
+        <li>Email list building & verify</li>
+        <li>Outreach sequence support</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-briefcase" style="font-size:18px;color:#185FA5;" aria-hidden="true"></i></div>
+      <div class="svc-title">Executive Assistance</div>
+      <div class="svc-body">Your calendar, inbox, and operations — handled before you even think about them.</div>
+      <ul class="svc-list">
+        <li>Calendar & schedule management</li>
+        <li>Email triage & drafting</li>
+        <li>Travel booking & coordination</li>
+        <li>Reports, decks & research</li>
+      </ul>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-headset" style="font-size:18px;color:#185FA5;" aria-hidden="true"></i></div>
+      <div class="svc-title">Customer Service</div>
+      <div class="svc-body">Fast, warm, professional responses that retain customers and protect your brand reputation.</div>
+      <ul class="svc-list">
+        <li>Email & live chat support</li>
+        <li>Ticket & escalation handling</li>
+        <li>FAQ & knowledge base writing</li>
+        <li>Review & feedback responses</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="eyebrow">Leadership edge — what most VAs don't have</div>
+  <div class="network-banner">
+    <div>
+      <div class="nb-eyebrow">Network marketing · 2 years</div>
+      <div class="nb-title">I've built a team<br>from <em>zero.</em></div>
+      <p class="nb-body" style="margin-top:6px;">Two years recruiting, training, and leading a growing network team taught me the human side of sales — prospecting, objection handling, follow-through, and accountability. Skills that make me exceptional at lead gen and independent execution.</p>
+    </div>
+    <div class="nb-stat">
+      <div class="nb-stat-n"><i class="ti ti-users" style="font-size:20px;" aria-hidden="true"></i></div>
+      <div class="nb-stat-l">Team built from scratch</div>
+      <div style="margin-top:10px;"></div>
+      <div class="nb-stat-n"><i class="ti ti-chart-line" style="font-size:20px;" aria-hidden="true"></i></div>
+      <div class="nb-stat-l">Sales targets hit consistently</div>
+    </div>
+    <div>
+      <div class="nb-skill-item"><span class="nb-skill-dot"></span><span class="nb-skill-text">Recruiting & prospecting</span></div>
+      <div class="nb-skill-item"><span class="nb-skill-dot"></span><span class="nb-skill-text">Sales pitch & persuasion</span></div>
+      <div class="nb-skill-item"><span class="nb-skill-dot"></span><span class="nb-skill-text">Team training & onboarding</span></div>
+      <div class="nb-skill-item"><span class="nb-skill-dot"></span><span class="nb-skill-text">Goal tracking & accountability</span></div>
+      <div class="nb-skill-item"><span class="nb-skill-dot"></span><span class="nb-skill-text">Handling objections & follow-ups</span></div>
+      <div class="nb-skill-item"><span class="nb-skill-dot"></span><span class="nb-skill-text">Working independently under pressure</span></div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Character that clients trust</div>
+  <div class="church-section">
+    <div class="church-header">
+      <div class="church-icon-wrap"><i class="ti ti-heart" style="font-size:22px;color:#BA7517;" aria-hidden="true"></i></div>
+      <div class="church-head-text">
+        <div class="church-eyebrow">Church elder · ongoing</div>
+        <div class="church-title">Leading with purpose,<br>serving with <em>integrity.</em></div>
+      </div>
+    </div>
+    <p class="church-body">As an elder in my local church, I lead adult members in gospel outreach, extension worship programs, volunteer coordination, and financial stewardship for missions. This role isn't a hobby — it demands the same skills that make a great VA: organizing people around a goal, communicating with clarity and compassion, managing resources responsibly, and showing up consistently without being told to. When you hire me, you're not just hiring a VA. You're hiring someone whose entire life is built around service, accountability, and doing what she says she will do.</p>
+    <div class="church-grid">
+      <div class="church-card">
+        <div class="church-card-ico"><i class="ti ti-users" style="font-size:18px;" aria-hidden="true"></i></div>
+        <div class="church-card-title">Volunteer coordination</div>
+        <div class="church-card-desc">Organized and mobilized adult members across multiple church programs and outreach events.</div>
+      </div>
+      <div class="church-card">
+        <div class="church-card-ico"><i class="ti ti-world" style="font-size:18px;" aria-hidden="true"></i></div>
+        <div class="church-card-title">Gospel & mission outreach</div>
+        <div class="church-card-desc">Led extension worship services and community evangelism — planned, communicated, executed.</div>
+      </div>
+      <div class="church-card">
+        <div class="church-card-ico"><i class="ti ti-coin" style="font-size:18px;" aria-hidden="true"></i></div>
+        <div class="church-card-title">Financial stewardship</div>
+        <div class="church-card-desc">Oversaw mission fund contributions — handling money with full transparency and accountability.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Core values that show up in your work</div>
+  <div class="values-row">
+    <div class="value-card">
+      <div class="value-ico"><i class="ti ti-shield-check" style="font-size:20px;" aria-hidden="true"></i></div>
+      <div class="value-title">Integrity</div>
+      <div class="value-desc">Trusted with people, money, and information across every role I've held.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-ico"><i class="ti ti-clock" style="font-size:20px;" aria-hidden="true"></i></div>
+      <div class="value-title">Reliability</div>
+      <div class="value-desc">11+ years of zero missed deadlines across demanding, multi-stakeholder environments.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-ico"><i class="ti ti-heart-handshake" style="font-size:20px;" aria-hidden="true"></i></div>
+      <div class="value-title">Service</div>
+      <div class="value-desc">Servant leadership is not just a phrase for me — it's how I've lived and worked for over a decade.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-ico"><i class="ti ti-bulb" style="font-size:20px;" aria-hidden="true"></i></div>
+      <div class="value-title">Initiative</div>
+      <div class="value-desc">I see what needs to be done and do it — without waiting to be asked twice.</div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Three careers. One exceptional VA.</div>
+  <div class="bridge">
+    <div>
+      <h2 class="bridge-title">Every role I've had<br>was training <em>for yours.</em></h2>
+      <p class="bridge-body" style="margin-top:8px;">Most VAs have one background. I bring four — educator, ESL instructor, network team leader, and church elder. Each one built a different layer of professional skill: communication, leadership, sales, organization, and above all, the kind of character that makes clients sleep easy knowing their business is in good hands.</p>
+    </div>
+    <div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Written English (ESL-certified)</span><span class="skill-pct">Native</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:98%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Lead generation & prospecting</span><span class="skill-pct">Expert</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:95%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">People & volunteer management</span><span class="skill-pct">Expert</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:97%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Deadline & task management</span><span class="skill-pct">100%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:100%;"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Financial accountability</span><span class="skill-pct">Trusted</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:96%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eyebrow">My journey</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"><i class="ti ti-school" style="font-size:15px;color:#185FA5;" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-year">2012 – 2023 · 11 years</div>
+        <div class="tl-title">Classroom teacher & ESL instructor</div>
+        <div class="tl-desc">Managed 200+ students annually — lesson plans, performance tracking, parent communication, and report deadlines. ESL specialization developed native-level English fluency and precision.</div>
+        <span class="badge badge-blue">Education</span><span class="badge badge-blue">ESL certified</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot blue"><i class="ti ti-users" style="font-size:15px;color:#fff;" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-year">Concurrent · 2 years</div>
+        <div class="tl-title">Team builder · Networking company</div>
+        <div class="tl-desc">Recruited, onboarded, and led a growing sales team from zero. Built real-world skills in prospecting, handling objections, following up, and keeping a team accountable to goals.</div>
+        <span class="badge badge-gold">Leadership</span><span class="badge badge-gold">Sales & recruitment</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot gold"><i class="ti ti-heart" style="font-size:15px;color:#BA7517;" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-year">Ongoing · Church elder</div>
+        <div class="tl-title">Elder · Local church community</div>
+        <div class="tl-desc">Leading adult members in gospel sharing, extension worship coordination, and mission financial stewardship. Volunteer management, event planning, and servant leadership in action — every week.</div>
+        <span class="badge badge-gold">Servant leadership</span><span class="badge badge-gold">Financial stewardship</span><span class="badge badge-gold">Outreach coordination</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"><i class="ti ti-device-laptop" style="font-size:15px;color:#185FA5;" aria-hidden="true"></i></div>
+      <div class="tl-content">
+        <div class="tl-year">2023 – Present</div>
+        <div class="tl-title">Virtual assistant — SMM, Lead Gen, EA & CS</div>
+        <div class="tl-desc">Channeling 13+ years of multi-role professional and leadership experience into remote client support — delivering measurable outcomes with the character and consistency clients deserve.</div>
+        <span class="badge badge-green">Available now</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">What sets Julie apart isn't just her skills — it's her character. She is organized, honest, proactive, and deeply committed to doing right by the people she serves. Her background as an educator, team leader, and church elder shows in every interaction. She is exactly who you want managing your business.</p>
+    <div class="quote-author">— Client testimonial · Replace with your own</div>
+  </div>
+
+  <div class="contact">
+    <div>
+      <div class="contact-pre">Ready to work together?</div>
+      <div class="contact-head">Let's free up your time<br><em>starting this week.</em></div>
+    </div>
+    <button class="contact-btn" onclick="sendPrompt('I want to get in touch with Julie Menor Dela Cruz for virtual assistant services')">Get in touch ↗</button>
+  </div>
+
+</div>
